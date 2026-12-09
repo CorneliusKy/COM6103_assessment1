@@ -1,0 +1,59 @@
+﻿category,model,config,kg,page,column,pre_credit_flag
+Smartphones,iPhone 16,128 GB,56,84,1,False
+Smartphones,iPhone 16,256 GB,61,84,2,False
+Smartphones,iPhone 16,512 GB,74,84,3,False
+Smartphones,iPhone 16 Plus,128 GB,60,84,1,False
+Smartphones,iPhone 16 Plus,256 GB,64,84,2,False
+Smartphones,iPhone 16 Plus,512 GB,77,84,3,False
+Smartphones,iPhone 16 Pro,128 GB,66,84,1,False
+Smartphones,iPhone 16 Pro,256 GB,72,84,2,False
+Smartphones,iPhone 16 Pro,512 GB,84,84,3,False
+Smartphones,iPhone 16 Pro,1 TB,95,84,4,False
+Smartphones,iPhone 16 Pro Max,256 GB,74,84,2,False
+Smartphones,iPhone 16 Pro Max,512 GB,86,84,3,False
+Smartphones,iPhone 16 Pro Max,1 TB,97,84,4,False
+Smartphones,iPhone 16e,128 GB,48,84,1,False
+Smartphones,iPhone 16e,256 GB,52,84,2,False
+Smartphones,iPhone 16e,512 GB,62,84,3,False
+Smartphones,iPhone 15,128 GB,56,84,1,False
+Smartphones,iPhone 15,256 GB,61,84,2,False
+Smartphones,iPhone 15,512 GB,74,84,3,False
+Smartphones,iPhone 15 Plus,128 GB,61,84,1,False
+Smartphones,iPhone 15 Plus,256 GB,66,84,2,False
+Smartphones,iPhone 15 Plus,512 GB,79,84,3,False
+Tablets,iPad Pro 13-inch M4 Wi-Fi + Cellular,256 GB,107,84,2,False
+Tablets,iPad Pro 13-inch M4 Wi-Fi + Cellular,512 GB,120,84,3,False
+Tablets,iPad Pro 11-inch M4 Wi-Fi + Cellular,256 GB,93,84,2,False
+Tablets,iPad Pro 11-inch M4 Wi-Fi + Cellular,512 GB,107,84,3,False
+Tablets,iPad Air 13-inch M3 Wi-Fi + Cellular,128 GB,89,84,1,False
+Tablets,iPad Air 13-inch M3 Wi-Fi + Cellular,256 GB,95,84,2,False
+Tablets,iPad Air 13-inch M3 Wi-Fi + Cellular,512 GB,108,84,3,False
+Tablets,iPad Air 13-inch M3 Wi-Fi + Cellular,1 TB,114,84,4,False
+Tablets,iPad Air 11-inch M3 Wi-Fi + Cellular,128 GB,76,84,1,False
+Tablets,iPad Air 11-inch M3 Wi-Fi + Cellular,256 GB,83,84,2,False
+Tablets,iPad Air 11-inch M3 Wi-Fi + Cellular,512 GB,96,84,3,False
+Tablets,iPad A16 Wi-Fi + Cellular,128 GB,74,84,1,False
+Tablets,iPad A16 Wi-Fi + Cellular,256 GB,77,84,2,False
+Tablets,iPad A16 Wi-Fi + Cellular,512 GB,86,84,3,False
+Tablets,iPad mini A17 Pro Wi-Fi + Cellular,128 GB,65,84,1,False
+Tablets,iPad mini A17 Pro Wi-Fi + Cellular,256 GB,71,84,2,False
+Watches,Apple Watch Ultra 2,Titanium / Alpine Loop,12,84,5,True
+Watches,Apple Watch Ultra 2,Titanium / Trail Loop,11,84,6,True
+Watches,Apple Watch Ultra 2,Titanium / Titanium Milanese Loop,11,84,7,True
+Watches,Apple Watch Series 10,Aluminium / Sport Loop,8,84,1,True
+Watches,Apple Watch Series 10,Titanium / Sport Loop,8,84,2,True
+Watches,Apple Watch Series 10,Aluminium / Milanese Loop,8,84,3,True
+Watches,Apple Watch Series 10,Titanium / Milanese Loop,8,84,4,True
+Watches,Apple Watch SE,Aluminium / Sport Loop,7,84,1,True
+Watches,Apple Watch SE,Aluminium / Milanese Loop,8,84,3,True
+Desktops,iMac two ports,256 GB,346,85,1,False
+Desktops,iMac four ports,512 GB,391,85,2,False
+Desktops,Mac mini M4 Pro (2024),512 GB,50,85,2,True
+Desktops,Mac mini M4 Pro (2024),8 TB,121,85,5,True
+Desktops,Mac mini M4 (2024),256 GB,32,85,1,True
+Desktops,Mac mini M4 (2024),512 GB,35,85,2,True
+Desktops,Mac Studio M4 Max (2025),512 GB,276,85,2,False
+Desktops,Mac Studio M3 Ultra (2025),1 TB,382,85,3,False
+Desktops,Mac Pro (2023),1 TB,1572,85,3,False
+Displays,Studio Display (2022),As listed,544,85,1,False
+Displays,Pro Display XDR with Pro Stand,As listed,974,85,1,False
