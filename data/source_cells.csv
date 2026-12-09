@@ -1,0 +1,26 @@
+category,model,page,columns,tokens
+Smartphones,iPhone 16,84,storage4,56|61|74|–
+Smartphones,iPhone 16 Plus,84,storage4,60|64|77|–
+Smartphones,iPhone 16 Pro,84,storage4,66|72|84|95
+Smartphones,iPhone 16 Pro Max,84,storage4,–|74|86|97
+Smartphones,iPhone 16e,84,storage4,48|52|62|–
+Smartphones,iPhone 15,84,storage4,56|61|74|–
+Smartphones,iPhone 15 Plus,84,storage4,61|66|79|–
+Tablets,iPad Pro 13-inch M4 Wi-Fi + Cellular,84,storage4,–|107|120|–
+Tablets,iPad Pro 11-inch M4 Wi-Fi + Cellular,84,storage4,–|93|107|–
+Tablets,iPad Air 13-inch M3 Wi-Fi + Cellular,84,storage4,89|95|108|114
+Tablets,iPad Air 11-inch M3 Wi-Fi + Cellular,84,storage4,76|83|96|–
+Tablets,iPad A16 Wi-Fi + Cellular,84,storage4,74|77|86|–
+Tablets,iPad mini A17 Pro Wi-Fi + Cellular,84,storage4,65|71|–|–
+Watches,Apple Watch Ultra 2,84,watch7,–|–|–|–|(12)|(11)|(11)
+Watches,Apple Watch Series 10,84,watch7,(8)|(8)|(8)|(8)|–|–|–
+Watches,Apple Watch SE,84,watch7,(7)|–|(8)|–|–|–|–
+Desktops,iMac two ports,85,desktop5,346|–|–|–|–
+Desktops,iMac four ports,85,desktop5,–|391|–|–|–
+Desktops,Mac mini M4 Pro (2024),85,desktop5,–|(50)|–|–|(121)
+Desktops,Mac mini M4 (2024),85,desktop5,(32)|(35)|–|–|–
+Desktops,Mac Studio M4 Max (2025),85,desktop5,–|276|–|–|–
+Desktops,Mac Studio M3 Ultra (2025),85,desktop5,–|–|382|–|–
+Desktops,Mac Pro (2023),85,desktop5,"–|–|1,572|–|–"
+Displays,Studio Display (2022),85,display1,544
+Displays,Pro Display XDR with Pro Stand,85,display1,974
