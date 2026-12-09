@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Apple device carbon footprints | A purchasing brief</title>
+    <style>
+      :root {
+        --navy: #132e34;
+        --leaf: #174f45;
+        --aqua: #e1f1e8;
+        --copper: #934329;
+        --paper: #f7f7f1;
+        --line: #c8d3cb;
+        --muted: #455d59;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--navy);
+        font:
+          16px/1.48 "Inter",
+          system-ui,
+          sans-serif;
+      }
+      header {
+        background: var(--navy);
+        color: white;
+        border-bottom: 6px solid #c9df9c;
+      }
+      header > div,
+      main,
+      nav,
+      footer {
+        max-width: 1140px;
+        margin: auto;
+        padding: 0 26px;
+      }
+      header > div {
+        padding-top: 32px;
+        padding-bottom: 32px;
+      }
+      header p {
+        color: #dbede1;
+        font-size: 18px;
+        max-width: 780px;
+      }
+      .meta {
+        font-size: 13px;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: #c9df9c;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 500;
+        line-height: 1.12;
+        margin: 0 0 12px;
+      }
+      h1,
+      h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        letter-spacing: -0.035em;
+      }
+      h1 {
+        font-size: clamp(38px, 5.5vw, 68px);
+      }
+      h2 {
+        font-size: clamp(28px, 3.5vw, 42px);
+      }
+      h3 {
+        font-size: 20px;
+        font-weight: 650;
+      }
+      p {
+        margin: 8px 0 14px;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 24px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      a,
+      summary {
+        color: var(--leaf);
+        font-weight: 650;
+      }
+      section {
+        padding: 30px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .lead {
+        font-size: 18px;
+        max-width: 870px;
+      }
+      .filters,
+      .cards,
+      .duo {
+        display: grid;
+        gap: 14px;
+      }
+      .filters,
+      .cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 16px 0;
+      }
+      .duo {
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      }
+      article,
+      details,
+      .panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 18px;
+      }
+      label {
+        font-size: 14px;
+        font-weight: 650;
+        color: var(--muted);
+      }
+      select {
+        display: block;
+        width: 100%;
+        padding: 9px 8px;
+        border: 1px solid #80958a;
+        border-radius: 5px;
+        background: white;
+        color: var(--navy);
+        font: inherit;
+        margin-top: 4px;
+      }
+      .cards article {
+        box-shadow: inset 0 3px #397661;
+      }
+      .cards strong {
+        display: block;
+        font-size: clamp(26px, 3vw, 40px);
+        color: var(--leaf);
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
+      }
+      .sub,
+      .cards span {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .accent {
+        border-left: 4px solid var(--copper);
+        padding-left: 12px;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      .measure {
+        display: grid;
+        grid-template-columns: minmax(86px, 0.8fr) minmax(60px, 3fr) 54px;
+        align-items: center;
+        gap: 8px;
+        margin: 9px 0;
+        font-size: 14px;
+      }
+      .measure b {
+        text-align: right;
+      }
+      .track {
+        background: #edf2eb;
+        border-radius: 3px;
+        height: 14px;
+      }
+      .bar {
+        background: var(--leaf);
+        height: 100%;
+        min-width: 1px;
+        border-radius: 3px;
+      }
+      .chartnote {
+        margin-top: 15px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 7px;
+        text-align: right;
+        border-bottom: 1px solid #d5ded6;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      thead {
+        color: var(--leaf);
+        background: #f1f5ef;
+      }
+      caption {
+        text-align: left;
+        font-weight: 600;
+        margin: 5px 0;
+      }
+      details {
+        margin: 12px 0;
+      }
+      summary {
+        cursor: pointer;
+      }
+      details[open] > summary {
+        margin-bottom: 12px;
+      }
+      .reference li {
+        margin: 9px 0;
+        padding-left: 1.2em;
+        text-indent: -1.2em;
+      }
+      .reference a {
+        font-weight: 400;
+        overflow-wrap: anywhere;
+      }
+      .skip {
+        position: absolute;
+        left: -200vw;
+      }
+      .skip:focus {
+        left: 10px;
+        top: 10px;
+        background: white;
+        padding: 8px;
+      }
+      select:focus-visible,
+      summary:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #b35524;
+        outline-offset: 3px;
+      }
+      footer {
+        padding-top: 16px;
+        padding-bottom: 28px;
+        font-size: 14px;
+      }
+      .axis {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .dotsvg {
+        width: 100%;
+        height: auto;
+        min-width: 490px;
+      }
+      button {
+        font: inherit;
+      }
+      noscript {
+        display: block;
+        background: #fff3df;
+        padding: 10px;
+      }
+      @media (max-width: 780px) {
+        .duo {
+          grid-template-columns: 1fr;
+        }
+        .cards,
+        .filters {
+          gap: 8px;
+        }
+        article,
+        details,
+        .panel {
+          padding: 12px;
+        }
+        main,
+        header > div,
+        footer,
+        nav {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+      }
+      @media (max-width: 550px) {
+        .filters,
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .cards article {
+          display: flex;
+          gap: 12px;
+          align-items: center;
+        }
+        .cards strong {
+          min-width: 100px;
+        }
+        nav {
+          gap: 8px 14px;
+        }
+        section {
+          padding: 22px 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#categories">Skip to investigation</a>
+    <header>
+      <div><h1>Apple device carbon footprints</h1></div>
+    </header>
+    <nav aria-label="Sections">
+      <a href="#categories">Device categories</a
+      ><a href="#storage">iPhone storage</a
+      ><a href="#influence">Mac Pro sensitivity</a
+      ><a href="#methods">Evidence &amp; sources</a>
+    </nav>
+    <main>
+      <noscript
+        >Enable JavaScript to use the controls. The ZIP also contains the
+        analysis as CSV tables.</noscript
+      >
+      <section id="categories">
+        <h2>Which categories have the largest footprints?</h2>
+        <p class="lead">
+          Each model row gets one vote. You can compare a typical selected model using
+          the median, or switch to the mean to see how the highest values affect
+          the result.
+        </p>
+        <div class="filters">
+          <label
+            >One configuration per model row<select id="rule">
+              <option value="first">First listed with a value</option>
+              <option value="last">Last listed with a value</option>
+            </select></label
+          ><label
+            >Category measure<select id="metric">
+              <option value="median">Median</option>
+              <option value="mean">Mean</option>
+            </select></label
+          ><label
+            >Desktop selection<select id="omit">
+              <option value="0">Include Mac Pro</option>
+              <option value="1">Exclude Mac Pro</option>
+            </select></label
+          >
+        </div>
+        <div class="duo">
+          <article>
+            <h3 id="chartTitle">Category footprints</h3>
+            <p class="sub">
+              Kilograms of carbon dioxide equivalent (kg CO₂e) per device. Bars
+              start at zero and use a fixed 0–800 scale across selections.
+            </p>
+            <div id="categoryBars"></div>
+            <p id="rankText" class="accent" aria-live="polite"></p>
+          </article>
+          <article>
+            <h3>Spread within each category</h3>
+            <div class="scroll" id="categoryTable"></div>
+            <p class="sub">
+              Display figures describe just two products. A Mac mini and a Mac
+              Pro also serve very different workloads. Equal weights describe
+              this catalogue selection.
+            </p>
+          </article>
+        </div>
+        <details>
+          <summary>See every selected model and configuration</summary>
+          <p class="sub">
+            Point positions show kg CO₂e per device on a fixed 0–1,600 linear
+            scale. Where values coincide, use the exact table below.
+          </p>
+          <div class="scroll" id="modelDots"></div>
+          <div class="scroll" id="selectedTable"></div>
+        </details>
+        <p class="sub">
+          Storage columns increase left to right. Watch columns follow Apple’s
+          case and band order, so “first” and “last” refer to the published
+          order. Each screen size, connectivity or chip variant on a separate
+          source row is a separate observation here. Source: Apple (2025a, pp.
+          84–85).
+        </p>
+      </section>
+      <section id="storage">
+        <h2>What changes with iPhone storage?</h2>
+        <p class="lead">
+          Match two capacities within the same named iPhone. Use the fleet size
+          to translate Apple’s per-device estimates into a purchasing scenario.
+        </p>
+        <div class="filters">
+          <label
+            >Capacity comparison<select id="pair">
+              <option value="128 GB|512 GB">128 GB → 512 GB</option>
+              <option value="128 GB|256 GB">128 GB → 256 GB</option>
+              <option value="256 GB|512 GB">256 GB → 512 GB</option>
+            </select></label
+          ><label>Eligible iPhone model<select id="phone"></select></label
+          ><label
+            >Identical devices in order<select id="quantity">
+              <option>1</option>
+              <option>25</option>
+              <option selected>100</option>
+              <option>250</option>
+            </select></label
+          >
+        </div>
+        <div id="phoneCards" class="cards" aria-live="polite"></div>
+        <div class="duo">
+          <article>
+            <h3>Extra kg CO₂e per device</h3>
+            <p class="sub">
+              Paired difference across eligible models. Linear scale from 0 to
+              20 kg. The selected model is labelled.
+            </p>
+            <div id="pairBars"></div>
+          </article>
+          <article>
+            <h3>Which purchase does this support?</h3>
+            <p id="pairText"></p>
+            <p class="accent" id="replacement"></p>
+            <p>
+              Choose the lowest capacity that meets the user’s workload over the
+              intended service life. Before making storage a default, check
+              available space on existing devices, offline teaching needs and
+              replacement history. Early replacement or extra cloud use could
+              change the comparison.
+            </p>
+          </article>
+        </div>
+        <details>
+          <summary>Paired values and eligibility</summary>
+          <div id="pairTable" class="scroll"></div>
+          <p class="sub">
+            Only source rows containing both capacities are eligible. Percentage
+            change uses the smaller configuration as its denominator.
+          </p>
+        </details>
+      </section>
+      <section id="influence">
+        <h2>How much does one Mac Pro move the answer?</h2>
+        <p class="lead">
+          The Mac Pro is a genuine catalogue entry. Removing it temporarily
+          tests how much the summary depends on that one product. The other four
+          categories keep their original membership.
+        </p>
+        <div id="influenceTable" class="scroll panel"></div>
+        <p id="influenceText" class="accent"></p>
+        <details>
+          <summary>
+            Compare the effect of removing every desktop in turn
+          </summary>
+          <div id="loo" class="scroll"></div>
+          <p class="sub">
+            Each row drops exactly one desktop from the full seven. The change
+            column compares its six-model mean with the full seven-model mean.
+            This is a sensitivity analysis on a fixed catalogue.
+          </p>
+        </details>
+      </section>
+      <section id="methods">
+        <h2>Evidence behind the decision</h2>
+        <details open>
+          <summary>Interpretation, representation and appropriate use</summary>
+          <p>
+            <strong>Buying decision.</strong> A display, phone and workstation
+            perform different jobs. The ranking identifies where a buyer might
+            examine the specification or consider reusing existing hardware. A
+            purchasing recommendation needs a defined task, comparable
+            performance and expected years of service. Consider refurbishment
+            and lifetime extension alongside a new purchase (Alfieri et al.,
+            2021). Include a separate display where a proposed desktop setup
+            requires one. Product life-cycle standards describe the importance
+            of a consistent comparison boundary (International Organization for
+            Standardization, 2006a, 2006b, 2018; World Resources Institute &amp;
+            World Business Council for Sustainable Development, 2011).
+          </p>
+          <p>
+            <strong>Who could lose out?</strong> A storage cap could
+            disadvantage staff working offline or students who depend on
+            downloaded accessible media. A larger display may be necessary for
+            someone using magnification. Establish minimum screen, accessibility
+            and storage requirements with users first; then compare suitable
+            configurations. These are plausible impacts. The source contains no
+            user-level evidence to estimate how often they occur (Apple,
+            n.d.-a).
+          </p>
+          <p>
+            <strong>Coverage and bias.</strong> Apple supplies both the
+            estimates and most corroborating product reports. Their agreement
+            can confirm transcription while leaving shared modelling assumptions
+            intact. Production, transport, use and end-of-life depend on product
+            specifications and assumed use. Country electricity mix and time in
+            service can differ from a university’s experience (Apple, n.d.-b,
+            2025a). Only selected Apple hardware appears here. No unit sales,
+            full workstation bundles, user profiles or purchase prices enter the
+            analysis. The results cannot identify worldwide annual emissions,
+            overall environmental impact or the cheapest option.
+          </p>
+          <p>
+            <strong>Rights, privacy and claims.</strong> The inputs describe
+            products and contain no personal or sensitive participant data. This
+            educational analysis transcribes attributed numerical observations
+            and draws its own charts. Apple’s website terms reserve rights in
+            its materials; no open-data licence is asserted. All numerical inputs come directly from
+            Apple. The distinction between before-credit
+            footprints and offset claims matters when communicating
+            environmental performance (Apple, n.d.-c, 2024b; Competition and
+            Markets Authority, 2021; Intellectual Property Office, 2021).
+          </p>
+          <p>
+            <strong>Access to the results.</strong> Labelled native controls
+            support keyboard use, chart values appear in numerical tables, and
+            units and selections are written out. These choices follow WCAG
+            guidance on non-text content, labels and colour (World Wide Web
+            Consortium, 2024, 2026).
+          </p>
+        </details>
+        <details>
+          <summary>Analytical questions and success criteria</summary>
+          <ol>
+            <li>
+              <strong>Category comparison.</strong> Which categories have the
+              largest typical footprints in the March snapshot? Require a
+              consistent model key, configuration and kg CO₂e value. Success
+              means showing a count, centre and range for all five categories,
+              with each model row weighted once.
+            </li>
+            <li>
+              <strong>Like-for-like purchasing.</strong> How much does footprint
+              change across storage options within an iPhone model? Require both
+              endpoints. Success means reporting matched model count, absolute
+              and percentage changes, and a report on how many iPhone models have 
+              both storage options, the difference in kg CO₂e per device, the percentage 
+              increase from the lower-storage option, and the total difference for an order of 100 phones.
+            </li>
+            <li>
+              <strong>Robustness.</strong> Does the desktop rank or size of its
+              footprint depend on the Mac Pro, averaging method or chosen
+              configurations? Compare two selection rules, two statistics and
+              two Mac Pro settings. Report what survives all eight choices and
+              which individual desktop most influences the mean.
+            </li>
+          </ol>
+        </details>
+        <details>
+          <summary>Data preparation, methods and checks</summary>
+          <p>
+            Apple’s report lists products sold as of 9 March 2025; individual
+            estimates refer to launch-era models. We selected all smartphone,
+            cellular tablet, watch, desktop and display rows on pages 84–85.
+            Wearables here mean watches. Laptops, headsets and other categories
+            fall outside the stated comparison. The Apple Watch SE 3 with Sport
+            Loop (8.2 kg) comes from a later September report and falls outside
+            the date boundary (Apple, 2025a, 2025b).
+          </p>
+          <p>
+            Python expanded 110 candidate cells from 25 product rows, kept 58
+            reported values and omitted 52 dashes. Each dash marks an
+            unavailable entry in the source table. Thirteen bracketed values
+            express positive emissions before carbon credits. The thousands
+            separator in 1,572 was removed before numeric conversion. Original
+            tokens and column positions accompany the ZIP. Repeated numerical
+            values remain valid when they identify different configurations.
+          </p>
+          <p>
+            Under the first-listed rule, every row takes its first reported
+            column. Repeating the analysis with the last reported column avoids
+            selecting an extreme based on its footprint. This matters for
+            watches, whose configurations have no natural capacity order.
+            Pooling all 58 options would give heavily configured models extra
+            weight. The median describes a middle row and reduces sensitivity to
+            extremes; the mean is useful for an equally weighted hypothetical
+            mix (National Institute of Standards and Technology, n.d.). Counts
+            and ranges show the limits of both.
+          </p>
+          <p>
+            For phones, the same-model design reduces differences attributable
+            to screen size, chip family and model generation. A storage
+            comparison still describes an entire configured device and its
+            published assumptions. A regression treating all rows as
+            independent, or a significance test generalising to all device
+            makers, would require a defensible sampling design. Model-level
+            error bounds and actual sales weights are unavailable.
+          </p>
+          <p>
+            An independent calculation checks all clean values and exported
+            aggregates, including the selection rule, because a correct group
+            average can conceal a wrongly parsed source cell. Apple’s iPhone 16
+            report provides a cross-check at 56 and 74 kg; the Mac mini report
+            confirms 32 kg before credits. Model reports share the same
+            manufacturer (Apple, 2024a, 2024b). The dashboard’s whole-catalogue
+            conclusions use reported point estimates. Model uncertainty could
+            affect near ties.
+          </p>
+        </details>
+        <details>
+          <summary>All 58 reported configurations</summary>
+          <div id="allTable" class="scroll"></div>
+        </details>
+        <details>
+          <summary>References</summary>
+          <ul class="reference" style="list-style: none; padding: 0">
+  <li>
+    Alfieri, F., Sanfelix Forner, J. V., Bernad Beltran, D., Spiliotopoulos, C.,
+    Graulich, K., Moch, K., &amp; Quack, D. (2021).
+    <i
+      >Revision of the EU green public procurement (GPP) criteria for computers
+      and monitors (and extension to smartphones)</i
+    >. Publications Office of the European Union.
+    <a href="https://doi.org/10.2760/124337">https://doi.org/10.2760/124337</a>
+  </li>
+  <li>
+    Apple. (n.d.-a). <i>Accessibility</i>.
+    <a href="https://www.apple.com/accessibility/"
+      >https://www.apple.com/accessibility/</a
+    >
+  </li>
+  <li>
+    Apple. (n.d.-b). <i>Environment: Answers</i>.
+    <a href="https://www.apple.com/environment/answers/"
+      >https://www.apple.com/environment/answers/</a
+    >
+  </li>
+  <li>
+    Apple. (n.d.-c). <i>Website terms of use</i>.
+    <a href="https://www.apple.com/legal/internet-services/terms/site.html"
+      >https://www.apple.com/legal/internet-services/terms/site.html</a
+    >
+  </li>
+  <li>
+    Apple. (2024a, September).
+    <i>iPhone 16 and iPhone 16 Plus product environmental report</i>.
+    <a
+      href="https://www.apple.com/environment/pdf/products/iphone/iPhone_16_and_iPhone_16_Plus_PER_Sept2024.pdf"
+      >https://www.apple.com/environment/pdf/products/iphone/iPhone_16_and_iPhone_16_Plus_PER_Sept2024.pdf</a
+    >
+  </li>
+  <li>
+    Apple. (2024b, October). <i>Mac mini product environmental report</i>.
+    <a
+      href="https://www.apple.com/environment/pdf/products/desktops/Mac_mini_PER_Oct2024.pdf"
+      >https://www.apple.com/environment/pdf/products/desktops/Mac_mini_PER_Oct2024.pdf</a
+    >
+  </li>
+  <li>
+    Apple. (2025a, April). <i>Environmental progress report 2025</i>.
+    <a
+      href="https://images.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2025.pdf"
+      >https://images.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2025.pdf</a
+    >
+  </li>
+  <li>
+    Apple. (2025b, September).
+    <i>Apple Watch SE 3 product environmental report</i>.
+    <a
+      href="https://www.apple.com/environment/pdf/products/watch/Apple_Watch_SE_3_PER_Sept2025.pdf"
+      >https://www.apple.com/environment/pdf/products/watch/Apple_Watch_SE_3_PER_Sept2025.pdf</a
+    >
+  </li>
+  <li>
+    Competition and Markets Authority. (2021, September 20).
+    <i>Green claims code: Making environmental claims</i>.
+    <a
+      href="https://www.gov.uk/government/publications/green-claims-code-making-environmental-claims"
+      >https://www.gov.uk/government/publications/green-claims-code-making-environmental-claims</a
+    >
+  </li>
+  <li>
+    Intellectual Property Office. (2021, January 4).
+    <i>Exceptions to copyright</i>.
+    <a href="https://www.gov.uk/guidance/exceptions-to-copyright"
+      >https://www.gov.uk/guidance/exceptions-to-copyright</a
+    >
+  </li>
+  <li>
+    International Organization for Standardization. (2006a).
+    <i
+      >Environmental management—Life cycle assessment—Principles and
+      framework</i
+    >
+    (ISO Standard No. 14040:2006).
+    <a href="https://www.iso.org/standard/37456.html"
+      >https://www.iso.org/standard/37456.html</a
+    >
+  </li>
+  <li>
+    International Organization for Standardization. (2006b).
+    <i
+      >Environmental management—Life cycle assessment—Requirements and
+      guidelines</i
+    >
+    (ISO Standard No. 14044:2006).
+    <a href="https://www.iso.org/standard/38498.html"
+      >https://www.iso.org/standard/38498.html</a
+    >
+  </li>
+  <li>
+    International Organization for Standardization. (2018).
+    <i
+      >Greenhouse gases—Carbon footprint of products—Requirements and guidelines
+      for quantification</i
+    >
+    (ISO Standard No. 14067:2018).
+    <a href="https://www.iso.org/standard/71206.html"
+      >https://www.iso.org/standard/71206.html</a
+    >
+  </li>
+  <li>
+    National Institute of Standards and Technology. (n.d.).
+    <i>Measures of location</i>. In NIST/SEMATECH e-handbook of statistical
+    methods.
+    <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm"
+      >https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm</a
+    >
+  </li>
+  <li>
+    World Resources Institute &amp; World Business Council for Sustainable
+    Development. (2011).
+    <i>Product life cycle accounting and reporting standard</i>.
+    <a href="https://ghgprotocol.org/product-standard"
+      >https://ghgprotocol.org/product-standard</a
+    >
+  </li>
+  <li>
+    World Wide Web Consortium. (2024, December 12).
+    <i>Web content accessibility guidelines (WCAG) 2.2</i>.
+    <a href="https://www.w3.org/TR/WCAG22/">https://www.w3.org/TR/WCAG22/</a>
+  </li>
+  <li>
+    World Wide Web Consortium. (2026, April 8). <i>Complex images</i>.
+    <a href="https://www.w3.org/WAI/tutorials/images/complex/"
+      >https://www.w3.org/WAI/tutorials/images/complex/</a
+    >
+  </li>
+</ul>
+
+        </details>
+      </section>
+    </main>
+    <script>
+      const data = {"audit": {"source_rows": 25, "cells": 110, "structural_gaps": 52, "pre_credit_cells": 13}, "rows": [{"category": "Smartphones", "model": "iPhone 16", "config": "128 GB", "kg": 56, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16", "config": "256 GB", "kg": 61, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16", "config": "512 GB", "kg": 74, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Plus", "config": "128 GB", "kg": 60, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Plus", "config": "256 GB", "kg": 64, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Plus", "config": "512 GB", "kg": 77, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Pro", "config": "128 GB", "kg": 66, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Pro", "config": "256 GB", "kg": 72, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Pro", "config": "512 GB", "kg": 84, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Pro", "config": "1 TB", "kg": 95, "page": 84, "column": 4, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Pro Max", "config": "256 GB", "kg": 74, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Pro Max", "config": "512 GB", "kg": 86, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Pro Max", "config": "1 TB", "kg": 97, "page": 84, "column": 4, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16e", "config": "128 GB", "kg": 48, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16e", "config": "256 GB", "kg": 52, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16e", "config": "512 GB", "kg": 62, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 15", "config": "128 GB", "kg": 56, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 15", "config": "256 GB", "kg": 61, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 15", "config": "512 GB", "kg": 74, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 15 Plus", "config": "128 GB", "kg": 61, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 15 Plus", "config": "256 GB", "kg": 66, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 15 Plus", "config": "512 GB", "kg": 79, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Pro 13-inch M4 Wi-Fi + Cellular", "config": "256 GB", "kg": 107, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Pro 13-inch M4 Wi-Fi + Cellular", "config": "512 GB", "kg": 120, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Pro 11-inch M4 Wi-Fi + Cellular", "config": "256 GB", "kg": 93, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Pro 11-inch M4 Wi-Fi + Cellular", "config": "512 GB", "kg": 107, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Air 13-inch M3 Wi-Fi + Cellular", "config": "128 GB", "kg": 89, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Air 13-inch M3 Wi-Fi + Cellular", "config": "256 GB", "kg": 95, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Air 13-inch M3 Wi-Fi + Cellular", "config": "512 GB", "kg": 108, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Air 13-inch M3 Wi-Fi + Cellular", "config": "1 TB", "kg": 114, "page": 84, "column": 4, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Air 11-inch M3 Wi-Fi + Cellular", "config": "128 GB", "kg": 76, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Air 11-inch M3 Wi-Fi + Cellular", "config": "256 GB", "kg": 83, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Air 11-inch M3 Wi-Fi + Cellular", "config": "512 GB", "kg": 96, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad A16 Wi-Fi + Cellular", "config": "128 GB", "kg": 74, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad A16 Wi-Fi + Cellular", "config": "256 GB", "kg": 77, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad A16 Wi-Fi + Cellular", "config": "512 GB", "kg": 86, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad mini A17 Pro Wi-Fi + Cellular", "config": "128 GB", "kg": 65, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad mini A17 Pro Wi-Fi + Cellular", "config": "256 GB", "kg": 71, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Watches", "model": "Apple Watch Ultra 2", "config": "Titanium / Alpine Loop", "kg": 12, "page": 84, "column": 5, "pre_credit_flag": true}, {"category": "Watches", "model": "Apple Watch Ultra 2", "config": "Titanium / Trail Loop", "kg": 11, "page": 84, "column": 6, "pre_credit_flag": true}, {"category": "Watches", "model": "Apple Watch Ultra 2", "config": "Titanium / Titanium Milanese Loop", "kg": 11, "page": 84, "column": 7, "pre_credit_flag": true}, {"category": "Watches", "model": "Apple Watch Series 10", "config": "Aluminium / Sport Loop", "kg": 8, "page": 84, "column": 1, "pre_credit_flag": true}, {"category": "Watches", "model": "Apple Watch Series 10", "config": "Titanium / Sport Loop", "kg": 8, "page": 84, "column": 2, "pre_credit_flag": true}, {"category": "Watches", "model": "Apple Watch Series 10", "config": "Aluminium / Milanese Loop", "kg": 8, "page": 84, "column": 3, "pre_credit_flag": true}, {"category": "Watches", "model": "Apple Watch Series 10", "config": "Titanium / Milanese Loop", "kg": 8, "page": 84, "column": 4, "pre_credit_flag": true}, {"category": "Watches", "model": "Apple Watch SE", "config": "Aluminium / Sport Loop", "kg": 7, "page": 84, "column": 1, "pre_credit_flag": true}, {"category": "Watches", "model": "Apple Watch SE", "config": "Aluminium / Milanese Loop", "kg": 8, "page": 84, "column": 3, "pre_credit_flag": true}, {"category": "Desktops", "model": "iMac two ports", "config": "256 GB", "kg": 346, "page": 85, "column": 1, "pre_credit_flag": false}, {"category": "Desktops", "model": "iMac four ports", "config": "512 GB", "kg": 391, "page": 85, "column": 2, "pre_credit_flag": false}, {"category": "Desktops", "model": "Mac mini M4 Pro (2024)", "config": "512 GB", "kg": 50, "page": 85, "column": 2, "pre_credit_flag": true}, {"category": "Desktops", "model": "Mac mini M4 Pro (2024)", "config": "8 TB", "kg": 121, "page": 85, "column": 5, "pre_credit_flag": true}, {"category": "Desktops", "model": "Mac mini M4 (2024)", "config": "256 GB", "kg": 32, "page": 85, "column": 1, "pre_credit_flag": true}, {"category": "Desktops", "model": "Mac mini M4 (2024)", "config": "512 GB", "kg": 35, "page": 85, "column": 2, "pre_credit_flag": true}, {"category": "Desktops", "model": "Mac Studio M4 Max (2025)", "config": "512 GB", "kg": 276, "page": 85, "column": 2, "pre_credit_flag": false}, {"category": "Desktops", "model": "Mac Studio M3 Ultra (2025)", "config": "1 TB", "kg": 382, "page": 85, "column": 3, "pre_credit_flag": false}, {"category": "Desktops", "model": "Mac Pro (2023)", "config": "1 TB", "kg": 1572, "page": 85, "column": 3, "pre_credit_flag": false}, {"category": "Displays", "model": "Studio Display (2022)", "config": "As listed", "kg": 544, "page": 85, "column": 1, "pre_credit_flag": false}, {"category": "Displays", "model": "Pro Display XDR with Pro Stand", "config": "As listed", "kg": 974, "page": 85, "column": 1, "pre_credit_flag": false}], "cases": {"first-0": {"selected": [{"category": "Smartphones", "model": "iPhone 16", "config": "128 GB", "kg": 56, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Plus", "config": "128 GB", "kg": 60, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Pro", "config": "128 GB", "kg": 66, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Pro Max", "config": "256 GB", "kg": 74, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16e", "config": "128 GB", "kg": 48, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 15", "config": "128 GB", "kg": 56, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 15 Plus", "config": "128 GB", "kg": 61, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Pro 13-inch M4 Wi-Fi + Cellular", "config": "256 GB", "kg": 107, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Pro 11-inch M4 Wi-Fi + Cellular", "config": "256 GB", "kg": 93, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Air 13-inch M3 Wi-Fi + Cellular", "config": "128 GB", "kg": 89, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Air 11-inch M3 Wi-Fi + Cellular", "config": "128 GB", "kg": 76, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad A16 Wi-Fi + Cellular", "config": "128 GB", "kg": 74, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad mini A17 Pro Wi-Fi + Cellular", "config": "128 GB", "kg": 65, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Watches", "model": "Apple Watch Ultra 2", "config": "Titanium / Alpine Loop", "kg": 12, "page": 84, "column": 5, "pre_credit_flag": true}, {"category": "Watches", "model": "Apple Watch Series 10", "config": "Aluminium / Sport Loop", "kg": 8, "page": 84, "column": 1, "pre_credit_flag": true}, {"category": "Watches", "model": "Apple Watch SE", "config": "Aluminium / Sport Loop", "kg": 7, "page": 84, "column": 1, "pre_credit_flag": true}, {"category": "Desktops", "model": "iMac two ports", "config": "256 GB", "kg": 346, "page": 85, "column": 1, "pre_credit_flag": false}, {"category": "Desktops", "model": "iMac four ports", "config": "512 GB", "kg": 391, "page": 85, "column": 2, "pre_credit_flag": false}, {"category": "Desktops", "model": "Mac mini M4 Pro (2024)", "config": "512 GB", "kg": 50, "page": 85, "column": 2, "pre_credit_flag": true}, {"category": "Desktops", "model": "Mac mini M4 (2024)", "config": "256 GB", "kg": 32, "page": 85, "column": 1, "pre_credit_flag": true}, {"category": "Desktops", "model": "Mac Studio M4 Max (2025)", "config": "512 GB", "kg": 276, "page": 85, "column": 2, "pre_credit_flag": false}, {"category": "Desktops", "model": "Mac Studio M3 Ultra (2025)", "config": "1 TB", "kg": 382, "page": 85, "column": 3, "pre_credit_flag": false}, {"category": "Desktops", "model": "Mac Pro (2023)", "config": "1 TB", "kg": 1572, "page": 85, "column": 3, "pre_credit_flag": false}, {"category": "Displays", "model": "Studio Display (2022)", "config": "As listed", "kg": 544, "page": 85, "column": 1, "pre_credit_flag": false}, {"category": "Displays", "model": "Pro Display XDR with Pro Stand", "config": "As listed", "kg": 974, "page": 85, "column": 1, "pre_credit_flag": false}], "summary": [{"category": "Desktops", "n": 7, "mean": 435.57142857142856, "median": 346, "low": 32, "high": 1572}, {"category": "Displays", "n": 2, "mean": 759, "median": 759.0, "low": 544, "high": 974}, {"category": "Smartphones", "n": 7, "mean": 60.142857142857146, "median": 60, "low": 48, "high": 74}, {"category": "Tablets", "n": 6, "mean": 84, "median": 82.5, "low": 65, "high": 107}, {"category": "Watches", "n": 3, "mean": 9, "median": 8, "low": 7, "high": 12}]}, "first-1": {"selected": [{"category": "Smartphones", "model": "iPhone 16", "config": "128 GB", "kg": 56, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Plus", "config": "128 GB", "kg": 60, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Pro", "config": "128 GB", "kg": 66, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Pro Max", "config": "256 GB", "kg": 74, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16e", "config": "128 GB", "kg": 48, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 15", "config": "128 GB", "kg": 56, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 15 Plus", "config": "128 GB", "kg": 61, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Pro 13-inch M4 Wi-Fi + Cellular", "config": "256 GB", "kg": 107, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Pro 11-inch M4 Wi-Fi + Cellular", "config": "256 GB", "kg": 93, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Air 13-inch M3 Wi-Fi + Cellular", "config": "128 GB", "kg": 89, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Air 11-inch M3 Wi-Fi + Cellular", "config": "128 GB", "kg": 76, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad A16 Wi-Fi + Cellular", "config": "128 GB", "kg": 74, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad mini A17 Pro Wi-Fi + Cellular", "config": "128 GB", "kg": 65, "page": 84, "column": 1, "pre_credit_flag": false}, {"category": "Watches", "model": "Apple Watch Ultra 2", "config": "Titanium / Alpine Loop", "kg": 12, "page": 84, "column": 5, "pre_credit_flag": true}, {"category": "Watches", "model": "Apple Watch Series 10", "config": "Aluminium / Sport Loop", "kg": 8, "page": 84, "column": 1, "pre_credit_flag": true}, {"category": "Watches", "model": "Apple Watch SE", "config": "Aluminium / Sport Loop", "kg": 7, "page": 84, "column": 1, "pre_credit_flag": true}, {"category": "Desktops", "model": "iMac two ports", "config": "256 GB", "kg": 346, "page": 85, "column": 1, "pre_credit_flag": false}, {"category": "Desktops", "model": "iMac four ports", "config": "512 GB", "kg": 391, "page": 85, "column": 2, "pre_credit_flag": false}, {"category": "Desktops", "model": "Mac mini M4 Pro (2024)", "config": "512 GB", "kg": 50, "page": 85, "column": 2, "pre_credit_flag": true}, {"category": "Desktops", "model": "Mac mini M4 (2024)", "config": "256 GB", "kg": 32, "page": 85, "column": 1, "pre_credit_flag": true}, {"category": "Desktops", "model": "Mac Studio M4 Max (2025)", "config": "512 GB", "kg": 276, "page": 85, "column": 2, "pre_credit_flag": false}, {"category": "Desktops", "model": "Mac Studio M3 Ultra (2025)", "config": "1 TB", "kg": 382, "page": 85, "column": 3, "pre_credit_flag": false}, {"category": "Displays", "model": "Studio Display (2022)", "config": "As listed", "kg": 544, "page": 85, "column": 1, "pre_credit_flag": false}, {"category": "Displays", "model": "Pro Display XDR with Pro Stand", "config": "As listed", "kg": 974, "page": 85, "column": 1, "pre_credit_flag": false}], "summary": [{"category": "Desktops", "n": 6, "mean": 246.16666666666666, "median": 311.0, "low": 32, "high": 391}, {"category": "Displays", "n": 2, "mean": 759, "median": 759.0, "low": 544, "high": 974}, {"category": "Smartphones", "n": 7, "mean": 60.142857142857146, "median": 60, "low": 48, "high": 74}, {"category": "Tablets", "n": 6, "mean": 84, "median": 82.5, "low": 65, "high": 107}, {"category": "Watches", "n": 3, "mean": 9, "median": 8, "low": 7, "high": 12}]}, "last-0": {"selected": [{"category": "Smartphones", "model": "iPhone 16", "config": "512 GB", "kg": 74, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Plus", "config": "512 GB", "kg": 77, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Pro", "config": "1 TB", "kg": 95, "page": 84, "column": 4, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Pro Max", "config": "1 TB", "kg": 97, "page": 84, "column": 4, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16e", "config": "512 GB", "kg": 62, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 15", "config": "512 GB", "kg": 74, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 15 Plus", "config": "512 GB", "kg": 79, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Pro 13-inch M4 Wi-Fi + Cellular", "config": "512 GB", "kg": 120, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Pro 11-inch M4 Wi-Fi + Cellular", "config": "512 GB", "kg": 107, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Air 13-inch M3 Wi-Fi + Cellular", "config": "1 TB", "kg": 114, "page": 84, "column": 4, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Air 11-inch M3 Wi-Fi + Cellular", "config": "512 GB", "kg": 96, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad A16 Wi-Fi + Cellular", "config": "512 GB", "kg": 86, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad mini A17 Pro Wi-Fi + Cellular", "config": "256 GB", "kg": 71, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Watches", "model": "Apple Watch Ultra 2", "config": "Titanium / Titanium Milanese Loop", "kg": 11, "page": 84, "column": 7, "pre_credit_flag": true}, {"category": "Watches", "model": "Apple Watch Series 10", "config": "Titanium / Milanese Loop", "kg": 8, "page": 84, "column": 4, "pre_credit_flag": true}, {"category": "Watches", "model": "Apple Watch SE", "config": "Aluminium / Milanese Loop", "kg": 8, "page": 84, "column": 3, "pre_credit_flag": true}, {"category": "Desktops", "model": "iMac two ports", "config": "256 GB", "kg": 346, "page": 85, "column": 1, "pre_credit_flag": false}, {"category": "Desktops", "model": "iMac four ports", "config": "512 GB", "kg": 391, "page": 85, "column": 2, "pre_credit_flag": false}, {"category": "Desktops", "model": "Mac mini M4 Pro (2024)", "config": "8 TB", "kg": 121, "page": 85, "column": 5, "pre_credit_flag": true}, {"category": "Desktops", "model": "Mac mini M4 (2024)", "config": "512 GB", "kg": 35, "page": 85, "column": 2, "pre_credit_flag": true}, {"category": "Desktops", "model": "Mac Studio M4 Max (2025)", "config": "512 GB", "kg": 276, "page": 85, "column": 2, "pre_credit_flag": false}, {"category": "Desktops", "model": "Mac Studio M3 Ultra (2025)", "config": "1 TB", "kg": 382, "page": 85, "column": 3, "pre_credit_flag": false}, {"category": "Desktops", "model": "Mac Pro (2023)", "config": "1 TB", "kg": 1572, "page": 85, "column": 3, "pre_credit_flag": false}, {"category": "Displays", "model": "Studio Display (2022)", "config": "As listed", "kg": 544, "page": 85, "column": 1, "pre_credit_flag": false}, {"category": "Displays", "model": "Pro Display XDR with Pro Stand", "config": "As listed", "kg": 974, "page": 85, "column": 1, "pre_credit_flag": false}], "summary": [{"category": "Desktops", "n": 7, "mean": 446.14285714285717, "median": 346, "low": 35, "high": 1572}, {"category": "Displays", "n": 2, "mean": 759, "median": 759.0, "low": 544, "high": 974}, {"category": "Smartphones", "n": 7, "mean": 79.71428571428571, "median": 77, "low": 62, "high": 97}, {"category": "Tablets", "n": 6, "mean": 99, "median": 101.5, "low": 71, "high": 120}, {"category": "Watches", "n": 3, "mean": 9, "median": 8, "low": 8, "high": 11}]}, "last-1": {"selected": [{"category": "Smartphones", "model": "iPhone 16", "config": "512 GB", "kg": 74, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Plus", "config": "512 GB", "kg": 77, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Pro", "config": "1 TB", "kg": 95, "page": 84, "column": 4, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16 Pro Max", "config": "1 TB", "kg": 97, "page": 84, "column": 4, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 16e", "config": "512 GB", "kg": 62, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 15", "config": "512 GB", "kg": 74, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Smartphones", "model": "iPhone 15 Plus", "config": "512 GB", "kg": 79, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Pro 13-inch M4 Wi-Fi + Cellular", "config": "512 GB", "kg": 120, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Pro 11-inch M4 Wi-Fi + Cellular", "config": "512 GB", "kg": 107, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Air 13-inch M3 Wi-Fi + Cellular", "config": "1 TB", "kg": 114, "page": 84, "column": 4, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad Air 11-inch M3 Wi-Fi + Cellular", "config": "512 GB", "kg": 96, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad A16 Wi-Fi + Cellular", "config": "512 GB", "kg": 86, "page": 84, "column": 3, "pre_credit_flag": false}, {"category": "Tablets", "model": "iPad mini A17 Pro Wi-Fi + Cellular", "config": "256 GB", "kg": 71, "page": 84, "column": 2, "pre_credit_flag": false}, {"category": "Watches", "model": "Apple Watch Ultra 2", "config": "Titanium / Titanium Milanese Loop", "kg": 11, "page": 84, "column": 7, "pre_credit_flag": true}, {"category": "Watches", "model": "Apple Watch Series 10", "config": "Titanium / Milanese Loop", "kg": 8, "page": 84, "column": 4, "pre_credit_flag": true}, {"category": "Watches", "model": "Apple Watch SE", "config": "Aluminium / Milanese Loop", "kg": 8, "page": 84, "column": 3, "pre_credit_flag": true}, {"category": "Desktops", "model": "iMac two ports", "config": "256 GB", "kg": 346, "page": 85, "column": 1, "pre_credit_flag": false}, {"category": "Desktops", "model": "iMac four ports", "config": "512 GB", "kg": 391, "page": 85, "column": 2, "pre_credit_flag": false}, {"category": "Desktops", "model": "Mac mini M4 Pro (2024)", "config": "8 TB", "kg": 121, "page": 85, "column": 5, "pre_credit_flag": true}, {"category": "Desktops", "model": "Mac mini M4 (2024)", "config": "512 GB", "kg": 35, "page": 85, "column": 2, "pre_credit_flag": true}, {"category": "Desktops", "model": "Mac Studio M4 Max (2025)", "config": "512 GB", "kg": 276, "page": 85, "column": 2, "pre_credit_flag": false}, {"category": "Desktops", "model": "Mac Studio M3 Ultra (2025)", "config": "1 TB", "kg": 382, "page": 85, "column": 3, "pre_credit_flag": false}, {"category": "Displays", "model": "Studio Display (2022)", "config": "As listed", "kg": 544, "page": 85, "column": 1, "pre_credit_flag": false}, {"category": "Displays", "model": "Pro Display XDR with Pro Stand", "config": "As listed", "kg": 974, "page": 85, "column": 1, "pre_credit_flag": false}], "summary": [{"category": "Desktops", "n": 6, "mean": 258.5, "median": 311.0, "low": 35, "high": 391}, {"category": "Displays", "n": 2, "mean": 759, "median": 759.0, "low": 544, "high": 974}, {"category": "Smartphones", "n": 7, "mean": 79.71428571428571, "median": 77, "low": 62, "high": 97}, {"category": "Tablets", "n": 6, "mean": 99, "median": 101.5, "low": 71, "high": 120}, {"category": "Watches", "n": 3, "mean": 9, "median": 8, "low": 8, "high": 11}]}}, "pairs": [{"model": "iPhone 16", "start": "128 GB", "end": "256 GB", "base": 56, "upper": 61, "delta": 5, "percent": 8.928571428571429}, {"model": "iPhone 16", "start": "256 GB", "end": "512 GB", "base": 61, "upper": 74, "delta": 13, "percent": 21.311475409836067}, {"model": "iPhone 16", "start": "128 GB", "end": "512 GB", "base": 56, "upper": 74, "delta": 18, "percent": 32.142857142857146}, {"model": "iPhone 16 Plus", "start": "128 GB", "end": "256 GB", "base": 60, "upper": 64, "delta": 4, "percent": 6.666666666666667}, {"model": "iPhone 16 Plus", "start": "256 GB", "end": "512 GB", "base": 64, "upper": 77, "delta": 13, "percent": 20.3125}, {"model": "iPhone 16 Plus", "start": "128 GB", "end": "512 GB", "base": 60, "upper": 77, "delta": 17, "percent": 28.333333333333332}, {"model": "iPhone 16 Pro", "start": "128 GB", "end": "256 GB", "base": 66, "upper": 72, "delta": 6, "percent": 9.090909090909092}, {"model": "iPhone 16 Pro", "start": "256 GB", "end": "512 GB", "base": 72, "upper": 84, "delta": 12, "percent": 16.666666666666668}, {"model": "iPhone 16 Pro", "start": "128 GB", "end": "512 GB", "base": 66, "upper": 84, "delta": 18, "percent": 27.272727272727273}, {"model": "iPhone 16 Pro Max", "start": "256 GB", "end": "512 GB", "base": 74, "upper": 86, "delta": 12, "percent": 16.216216216216218}, {"model": "iPhone 16e", "start": "128 GB", "end": "256 GB", "base": 48, "upper": 52, "delta": 4, "percent": 8.333333333333334}, {"model": "iPhone 16e", "start": "256 GB", "end": "512 GB", "base": 52, "upper": 62, "delta": 10, "percent": 19.23076923076923}, {"model": "iPhone 16e", "start": "128 GB", "end": "512 GB", "base": 48, "upper": 62, "delta": 14, "percent": 29.166666666666668}, {"model": "iPhone 15", "start": "128 GB", "end": "256 GB", "base": 56, "upper": 61, "delta": 5, "percent": 8.928571428571429}, {"model": "iPhone 15", "start": "256 GB", "end": "512 GB", "base": 61, "upper": 74, "delta": 13, "percent": 21.311475409836067}, {"model": "iPhone 15", "start": "128 GB", "end": "512 GB", "base": 56, "upper": 74, "delta": 18, "percent": 32.142857142857146}, {"model": "iPhone 15 Plus", "start": "128 GB", "end": "256 GB", "base": 61, "upper": 66, "delta": 5, "percent": 8.19672131147541}, {"model": "iPhone 15 Plus", "start": "256 GB", "end": "512 GB", "base": 66, "upper": 79, "delta": 13, "percent": 19.696969696969695}, {"model": "iPhone 15 Plus", "start": "128 GB", "end": "512 GB", "base": 61, "upper": 79, "delta": 18, "percent": 29.508196721311474}]};
+      const el = (id) => document.getElementById(id);
+      const fmt = (n) =>
+        Number(n).toLocaleString("en-GB", { maximumFractionDigits: 1 });
+      const tonnes = (n) =>
+        Number(n).toLocaleString("en-GB", { maximumFractionDigits: 3 });
+      const esc = (s) =>
+        String(s)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;");
+      function table(head, rows) {
+        return (
+          "<table><thead><tr>" +
+          head.map((h) => '<th scope="col">' + esc(h) + "</th>").join("") +
+          "</tr></thead><tbody>" +
+          rows
+            .map(
+              (row) =>
+                '<tr><th scope="row">' +
+                esc(row[0]) +
+                "</th>" +
+                row
+                  .slice(1)
+                  .map((v) => "<td>" + esc(v) + "</td>")
+                  .join("") +
+                "</tr>",
+            )
+            .join("") +
+          "</tbody></table>"
+        );
+      }
+      function bar(label, value, max) {
+        return (
+          '<div class="measure"><span>' +
+          esc(label) +
+          '</span><div class="track"><div class="bar" style="width:' +
+          (100 * value) / max +
+          '%"></div></div><b>' +
+          fmt(value) +
+          "</b></div>"
+        );
+      }
+      function dots(items, groups) {
+        let svg =
+          '<svg class="dotsvg" viewBox="0 0 700 186" role="img" aria-label="Individual products on a zero to 1,600 kg scale. Exact values in following table.">';
+        groups.forEach((g, i) => {
+          const y = 20 + i * 28;
+          svg +=
+            '<text x="0" y="' +
+            (y + 4) +
+            '" font-size="12">' +
+            g.category +
+            '</text><path d="M95 ' +
+            y +
+            'h560" stroke="#d5ded6"/>';
+          items
+            .filter((r) => r.category === g.category)
+            .forEach((r, j) => {
+              svg +=
+                '<circle cx="' +
+                (95 + r.kg * 0.35) +
+                '" cy="' +
+                (y + ((j % 3) - 1) * 3) +
+                '" r="4.5" fill="#174f45" stroke="white"><title>' +
+                esc(r.model) +
+                " · " +
+                r.kg +
+                " kg CO₂e</title></circle>";
+            });
+        });
+        for (const v of [0, 400, 800, 1200, 1600])
+          svg +=
+            '<text x="' +
+            (95 + v * 0.35) +
+            '" y="166" text-anchor="middle" font-size="12">' +
+            fmt(v) +
+            "</text>";
+        return svg + "</svg>";
+      }
+      function categories() {
+        const rule = el("rule").value,
+          metric = el("metric").value,
+          omit = el("omit").value;
+        const c = data.cases[rule + "-" + omit],
+          sorted = [...c.summary].sort((a, b) => b[metric] - a[metric]);
+        el("chartTitle").textContent =
+          (metric === "mean" ? "Mean" : "Median") + " footprint by category";
+        el("categoryBars").innerHTML = sorted
+          .map((r) => bar(r.category, r[metric], 800))
+          .join("");
+        el("rankText").textContent =
+          sorted[0].category +
+          " rank first at " +
+          fmt(sorted[0][metric]) +
+          " kg per device (" +
+          sorted[0].n +
+          " model rows). Desktops rank " +
+          (sorted.findIndex((g) => g.category === "Desktops") + 1) +
+          " of five in this view.";
+        el("categoryTable").innerHTML = table(
+          ["Category", "Rows", "Median", "Mean", "Min–max (kg)"],
+          sorted.map((r) => [
+            r.category,
+            r.n,
+            fmt(r.median),
+            fmt(r.mean),
+            fmt(r.low) + "–" + fmt(r.high),
+          ]),
+        );
+        el("modelDots").innerHTML = dots(c.selected, sorted);
+        el("selectedTable").innerHTML = table(
+          ["Model", "Category", "Selected configuration", "kg CO₂e"],
+          c.selected.map((r) => [r.model, r.category, r.config, fmt(r.kg)]),
+        );
+        const group = (drop) =>
+            data.cases[rule + "-" + drop].summary.find(
+              (s) => s.category === "Desktops",
+            ),
+          full = group(0),
+          less = group(1);
+        el("influenceTable").innerHTML = table(
+          [
+            "Desktop set · " + rule + " listed",
+            "Rows",
+            "Mean (kg)",
+            "Median (kg)",
+            "Range (kg)",
+          ],
+          [
+            [
+              "All desktop rows",
+              full.n,
+              fmt(full.mean),
+              fmt(full.median),
+              fmt(full.low) + "–" + fmt(full.high),
+            ],
+            [
+              "Mac Pro left out",
+              less.n,
+              fmt(less.mean),
+              fmt(less.median),
+              fmt(less.low) + "–" + fmt(less.high),
+            ],
+          ],
+        );
+        el("influenceText").textContent =
+          "Using the " +
+          rule +
+          " reported configuration, excluding the Mac Pro lowers the desktop mean by " +
+          fmt(full.mean - less.mean) +
+          " kg (" +
+          fmt((100 * (full.mean - less.mean)) / full.mean) +
+          "%). The median falls by " +
+          fmt(full.median - less.median) +
+          " kg. Desktops rank second under all eight combinations of selection rule, statistic and inclusion.";
+        const ds = data.cases[rule + "-0"].selected.filter(
+          (r) => r.category === "Desktops",
+        );
+        const changes = ds
+          .map((r) => {
+            const reduced =
+              ds
+                .filter((t) => t.model !== r.model)
+                .reduce((a, b) => a + b.kg, 0) /
+              (ds.length - 1);
+            return [r.model, reduced, reduced - full.mean];
+          })
+          .sort((a, b) => Math.abs(b[2]) - Math.abs(a[2]));
+        el("loo").innerHTML = table(
+          ["Omitted model", "Remaining mean (kg)", "Change (kg)"],
+          changes.map((r) => [
+            r[0],
+            fmt(r[1]),
+            (r[2] > 0 ? "+" : "") + fmt(r[2]),
+          ]),
+        );
+      }
+      function phonePairs() {
+        const [s, e] = el("pair").value.split("|");
+        return data.pairs.filter((p) => p.start === s && p.end === e);
+      }
+      function refill() {
+        const subset = phonePairs(),
+          prev = el("phone").value;
+        el("phone").innerHTML = subset
+          .map((r) => "<option>" + esc(r.model) + "</option>")
+          .join("");
+        el("phone").value = subset.some((r) => r.model === prev)
+          ? prev
+          : subset[0].model;
+        phones();
+      }
+      function phones() {
+        const sub = phonePairs(),
+          p = sub.find((p) => p.model === el("phone").value),
+          q = Number(el("quantity").value);
+        el("phoneCards").innerHTML = [
+          [p.base + " → " + p.upper, "kg CO₂e per device"],
+          [
+            "+" + p.delta + " kg",
+            "per device · " + fmt(p.percent) + "% higher",
+          ],
+          [
+            "+" + tonnes((q * p.delta) / 1000) + " t",
+            "for " + q + " identical device" + (q === 1 ? "" : "s"),
+          ],
+        ]
+          .map(
+            ([v, t]) =>
+              "<article><strong>" +
+              v +
+              "</strong><span>" +
+              t +
+              "</span></article>",
+          )
+          .join("");
+        el("pairBars").innerHTML = sub
+          .map((r) =>
+            bar(r.model + (r.model === p.model ? " ✓" : ""), r.delta, 20),
+          )
+          .join("");
+        el("pairText").textContent =
+          sub.length +
+          " of 7 phone models have both capacities. Across those models the increase is " +
+          Math.min(...sub.map((r) => r.delta)) +
+          "–" +
+          Math.max(...sub.map((r) => r.delta)) +
+          " kg. For " +
+          q +
+          " " +
+          p.model +
+          " devices, moving from " +
+          p.start +
+          " to " +
+          p.end +
+          " adds an estimated " +
+          fmt(q * p.delta) +
+          " kg over their modelled lives.";
+        const extras = Math.floor((q * p.delta) / p.base) + 1;
+        el("replacement").textContent =
+          "Replacement sensitivity: " +
+          extras +
+          " additional " +
+          p.start +
+          " device" +
+          (extras === 1 ? "" : "s") +
+          " would take the lower-capacity order above the higher-capacity total (" +
+          fmt((q + extras) * p.base) +
+          " versus " +
+          fmt(q * p.upper) +
+          " kg). This counts a full published life cycle for each extra device. Local failure rates, timing and electricity use are unknown.";
+        el("pairTable").innerHTML = table(
+          ["Model", p.start + " (kg)", p.end + " (kg)", "Extra kg", "Change %"],
+          sub.map((r) => [r.model, r.base, r.upper, r.delta, fmt(r.percent)]),
+        );
+      }
+      for (const id of ["rule", "metric", "omit"])
+        el(id).addEventListener("change", categories);
+      el("pair").addEventListener("change", refill);
+      for (const id of ["phone", "quantity"])
+        el(id).addEventListener("change", phones);
+      el("allTable").innerHTML = table(
+        ["Model", "Configuration", "kg CO₂e", "Bracketed in source", "Page"],
+        data.rows.map((r) => [
+          r.model,
+          r.config,
+          fmt(r.kg),
+          r.pre_credit_flag ? "Yes" : "No",
+          r.page,
+        ]),
+      );
+      categories();
+      refill();
+    </script>
+  </body>
+</html>
