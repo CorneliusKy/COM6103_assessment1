@@ -1,5 +1,8 @@
-# Apple device carbon footprints
+# Apple Device Carbon Footprints: A Comparison Across Product Categories and iPhone Storage Options
 COM6103 Assessment 1 · Student ID 2303475
+
+
+### Across the five product categories in Apple’s 2025 Environmental Progress Report selected for this analysis, which has the highest typical carbon footprint per device, and how much does the reported footprint change when comparing storage options within the same iPhone model?
 
 
 ```powershell
@@ -18,6 +21,3 @@ verify.py checks source tokens, calculations and embedded results.
 | outputs/matched_phones.csv | Eligible within-model pairs for three storage contrasts. Percentage change = 100 × (larger − smaller footprint) / smaller footprint. |
 | presentation/ | Editable HTML layout, interactive chart code and reference list. |
 | submission_links.txt | Fields for the required module-issued GitHub URL and your video. |
-
-The source table uses storage4 = 128 GB, 256 GB, 512 GB, 1 TB. desktop5 = 256 GB, 512 GB, 1 TB, 4 TB, 8 TB. watch7 = aluminium/Sport Loop, titanium/Sport Loop, aluminium/Milanese Loop, titanium/Milanese Loop, titanium/Alpine Loop, titanium/Trail Loop, titanium/Titanium Milanese Loop. display1 = as listed. Tablet rows all specify Wi-Fi + Cellular. Manufacturer product names have been shortened in the transcription without merging rows.
-The numbers are published estimates. Original published reports and publisher artwork are available via the references. This project does not apply an open licence to third-party materials.
