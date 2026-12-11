@@ -20,4 +20,4 @@ verify.py checks source tokens, calculations and embedded results.
 | outputs/category_statistics.csv | Four combinations of the first/last source column and inclusion/exclusion of the Mac Pro. Each contains five categories with both measures of centre, counts and ranges. |
 | outputs/matched_phones.csv | Eligible within-model pairs for three storage contrasts. Percentage change = 100 × (larger − smaller footprint) / smaller footprint. |
 | presentation/ | Editable HTML layout, interactive chart code and reference list. |
-| submission_links.txt | Fields for the required module-issued GitHub URL and your video. |
+| submission_links.txt | Fields for the GitHub URL and video presentation. |
